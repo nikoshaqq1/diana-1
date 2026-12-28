@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Официальная повестка</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0f0f11;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .screen { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 360px; }
+  .active { display: flex; }
+  h2 { font-size: 20px; margin-bottom: 18px; line-height: 1.4; font-weight: 800; }
+  .hint { color: #ff4d6d; font-size: 15px; font-weight: 700; min-height: 24px; margin-bottom: 16px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; width: 100%; }
+  button {
+    font-family: inherit;
+    font-weight: 800;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.12s, font-size 0.2s, padding 0.2s;
+  }
+  button:active { transform: scale(0.94); }
+  .green { background: #10b981; color: #fff; z-index: 10; }
+  .red { background: #ef4444; color: #fff; position: relative; z-index: 5; }
+  .gray { background: #3f3f46; color: #fff; width: 100%; }
+
+  .bar-wrap {
+    width: 100%;
+    height: 28px;
+    background: #27272a;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 14px 0 22px;
+    border: 2px solid #52525b;
+  }
+  #bar, #bar-99 {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+    transition: width 0.1s;
+  }
+  #tap-btn, #push-btn {
+    background: #f59e0b;
+    color: #000;
+    font-size: 19px;
+    padding: 18px 34px;
+    border-radius: 50px;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
+  }
+  .shake { animation: shake 0.25s; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .flash-err { background: #450a0a !important; }
+</style>
+</head>
+<body onclick="startMusic()">
+
+  <div id="s1" class="screen active">
+    <h2>Диана, дура тупая, сколько можно дома тухнуть?! 🏠💀<br><br>Год заканчивается, завтра идём гулять!</h2>
+    <div class="hint" id="h1"></div>
+    <div class="btns">
+      <button class="green" onclick="go2()">Ладно, слушаю 👟</button>
+      <button class="red" id="run1" ontouchstart="dodge1()" onclick="dodge1()">Я не пойду</button>
+    </div>
+  </div>
+
+  <div id="s2" class="screen">
+    <h2>Уточняем важный пункт:<br><br>С кем ты пойдёшь гулять завтра? 👀</h2>
+    <div class="hint" id="h2">Выбирай с умом, дура</div>
+    <div class="btns" style="flex-direction: column;">
+      <button class="gray" onclick="wrongCompanion('одна')">Пойду одна</button>
+      <button class="gray" onclick="wrongCompanion('с кем-то другим')">С кем-то другим</button>
+      <button class="green" style="width: 100%;" onclick="go3()">ТОЛЬКО С ТОБОЙ 🤍</button>
+    </div>
+  </div>
+
+  <div id="s3" class="screen">
+    <h2>Не верю! Разминай пальцы, ленивая жопа!<br><br>Добей шкалу до 100%, пока она не упала 👇</h2>
+    <div class="hint" id="h3">Шевелись, черепаха!</div>
+    <div class="bar-wrap"><div id="bar"></div></div>
+    <button id="tap-btn" onclick="tap()">ТАПАЙ БЫСТРЕЕ! 🔥</button>
+  </div>
+
+  <div id="s4" class="screen">
+    <h2>Оформляем договор на прогулку завтра... 📄</h2>
+    <div class="hint" id="h4">Загрузка: 0%</div>
+    <div class="bar-wrap"><div id="bar-99"></div></div>
+    <button id="push-btn" style="display:none;" onclick="push99()">ПРОТОЛКНУТЬ 1% 🤬</button>
+  </div>
+
+  <div id="s5" class="screen">
+    <h2>Последний шаг:<br><br>Подтверждаешь, что завтра идёшь гулять СО МНОЙ, или ты официально главная ленивая жопа года?</h2>
+    <div class="btns">
+      <button class="green" id="yes-final" onclick="win()">ИДУ ЗАВТРА С ТОБОЙ! ❄️</button>
+      <button class="red" id="no-final" onclick="shrinkNo()">Я ленивая жопа</button>
+    </div>
+  </div>
+
+  <div id="s6" class="screen">
+    <div style="font-size: 64px; margin-bottom: 14px;">🎉👟🔥</div>
+    <h2>ДОГОВОР ПОДПИСАН, ДУРА ЛЮБИМАЯ! ❤️<br><br>Скринь этот экран и кидай мне в лс, во сколько завтра выходим. Если сольёшься — приду и вытащу за шкирку!</h2>
+  </div>
+
+<script>
+  const audio = new Audio("diana.mp3");
+  audio.loop = true;
+  let musicPlayed = false;
+
+  function startMusic() {
+    if (!musicPlayed) {
+      musicPlayed = true;
+      audio.play().catch(() => {});
+    }
+  }
+
+  window.onbeforeunload = function() {
+    return "Куда собралась, дура?! Сначала договоримся о прогулке!";
+  };
+
+  let d1 = 0;
+  const excuses = [
+    "Эээ, куда жмёшь, дура?!",
+    "Хватит плесневеть под одеялом!",
+    "Кнопка отмазок сломалась 😜",
+    "Даже не пытайся, завтра выходишь!",
+    "Попади сначала, соня!"
+  ];
+  function dodge1() {
+    startMusic();
+    const btn = document.getElementById("run1");
+    document.getElementById("h1").textContent = excuses[d1 % excuses.length];
+    d1++;
+    btn.style.transform = `translate(${(Math.random()-0.5)*210}px, ${(Math.random()-0.5)*250}px)`;
+  }
+
+  function go2() {
+    startMusic();
+    document.getElementById("s1").classList.remove("active");
+    document.getElementById("s2").classList.add("active");
+  }
+
+  function wrongCompanion(who) {
+    document.body.classList.add("flash-err");
+    setTimeout(() => document.body.classList.remove("flash-err"), 300);
+    document.getElementById("h2").textContent = `АГА, ЩАС! Какая «${who}»?! Предательница, жми правильную кнопку! 🤬`;
+  }
+
+  let progress = 0;
+  let drainTimer;
+  function go3() {
+    document.getElementById("s2").classList.remove("active");
+    document.getElementById("s3").classList.add("active");
+    drainTimer = setInterval(() => {
+      if (progress > 0) {
+        progress = Math.max(0, progress - 3.8);
+        document.getElementById("bar").style.width = progress + "%";
+      }
+    }, 140);
+  }
+
+  function tap() {
+    progress += 8;
+    const btn = document.getElementById("tap-btn");
+    btn.classList.remove("shake");
+    void btn.offsetWidth;
+    btn.classList.add("shake");
+
+    if (progress >= 100) {
+      clearInterval(drainTimer);
+      go4();
+    } else {
+      document.getElementById("bar").style.width = progress + "%";
+      if (progress > 55) document.getElementById("h3").textContent = "Ещё чуть-чуть, не сдавайся!";
+    }
+  }
+
+  let p99 = 0;
+  let pushes = 0;
+  function go4() {
+    document.getElementById("s3").classList.remove("active");
+    document.getElementById("s4").classList.add("active");
+    const fakeLoad = setInterval(() => {
+      p99 += 11;
+      if (p99 >= 99) {
+        p99 = 99;
+        clearInterval(fakeLoad);
+        document.getElementById("bar-99").style.width = "99%";
+        document.getElementById("h4").textContent = "Ой, застряло на 99%... Дотолкай пальцем! 😜";
+        document.getElementById("push-btn").style.display = "inline-block";
+      } else {
+        document.getElementById("bar-99").style.width = p99 + "%";
+        document.getElementById("h4").textContent = `Загрузка: ${p99}%`;
+      }
+    }, 180);
+  }
+
+  function push99() {
+    pushes++;
+    const btn = document.getElementById("push-btn");
+    btn.classList.remove("shake");
+    void btn.offsetWidth;
+    btn.classList.add("shake");
+    document.getElementById("h4").textContent = `Почти! Осталось нажать ещё ${9 - pushes} раз...`;
+    if (pushes >= 9) {
+      document.getElementById("bar-99").style.width = "100%";
+      setTimeout(() => {
+        document.getElementById("s4").classList.remove("active");
+        document.getElementById("s5").classList.add("active");
+      }, 300);
+    }
+  }
+
+  let ySize = 16;
+  let yPad = 15;
+  let nScale = 1;
+  function shrinkNo() {
+    ySize += 7;
+    yPad += 5;
+    const yesBtn = document.getElementById("yes-final");
+    yesBtn.style.fontSize = ySize + "px";
+    yesBtn.style.padding = `${yPad}px ${yPad * 1.5}px`;
+
+    nScale = Math.max(0.15, nScale - 0.2);
+    const noBtn = document.getElementById("no-final");
+    noBtn.style.transform = `scale(${nScale})`;
+  }
+
+  function win() {
+    window.onbeforeunload = null;
+    document.getElementById("s5").classList.remove("active");
+    document.getElementById("s6").classList.add("active");
+  }
+</script>
+</body>
+</html>
